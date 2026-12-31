@@ -21,6 +21,12 @@ uvicorn backend.main:app --reload
 ```
 API : http://127.0.0.1:8000 — documentation : http://127.0.0.1:8000/docs
 
+## Tests
+```powershell
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
 ### Interface (second terminal)
 ```powershell
 cd frontend

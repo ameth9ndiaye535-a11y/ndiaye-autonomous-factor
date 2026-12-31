@@ -17,7 +17,7 @@ from backend.storage import (
 
 app = FastAPI(
     title="NDIAYE AUTONOMOUS FACTORY API",
-    version="0.3.0",
+    version="0.4.0",
     description="API de supervision d'une ligne de conditionnement simulée.",
 )
 app.add_middleware(

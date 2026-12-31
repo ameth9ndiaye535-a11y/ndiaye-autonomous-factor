@@ -60,7 +60,7 @@ export default function App() {
       {page==="production" && <Production data={data} history={history}/>}
       {page==="equipment" && <Equipment stations={stations}/>}
       {page==="alerts" && <Alerts stopped={stopped} updated={updated} smartAlerts={smartAlerts}/>}
-      <footer><span>© 2026 NDIAYE AUTONOMOUS FACTORY</span><span>PROTOTYPE 0.2.0 · DONNÉES SIMULÉES · AUCUNE MACHINE RÉELLE CONNECTÉE</span></footer>
+      <footer><span>© 2026 NDIAYE AUTONOMOUS FACTORY</span><span>PROTOTYPE 0.4.0 · DONNÉES SIMULÉES · AUCUNE MACHINE RÉELLE CONNECTÉE</span></footer>
     </main>
   </div>;
 }
@@ -107,7 +107,7 @@ function Production({data,history}:{data:Snapshot|null;history:HistoryPoint[]}) 
       <div className="progress large-progress"><span style={{width:(p?.progress_pct ?? 0)+"%"}}/></div>
       <div className="progress-label"><span>{p?.produced ?? 0} unités produites</span><b>Objectif : {p?.target ?? 1000}</b></div>
     </article>
-    <article className="panel production-panel"><div className="panel-title"><div><small>HISTORIQUE EN DIRECT</small><h2>Évolution de la production</h2></div><span className="tag">{history.length} MESURES</span></div><ProductionChart history={history}/><p className="chart-note">Historique temporaire conservé en mémoire pendant que le serveur fonctionne (maximum 120 mesures).</p></article>
+    <article className="panel production-panel"><div className="panel-title"><div><small>HISTORIQUE EN DIRECT</small><h2>Évolution de la production</h2></div><span className="tag">{history.length} MESURES</span></div><ProductionChart history={history}/><p className="chart-note">Historique conservé dans SQLite : 120 mesures affichées, jusqu'à 10 000 gardées localement.</p></article>
     <div className="report-actions"><button className="report-button" onClick={()=>window.open(API+"/api/report.pdf","_blank")}><ClipboardList size={16}/> Télécharger le rapport PDF</button></div>
     <div className="info-strip"><PackageCheck size={19}/><div><b>Cycle de production simulé</b><p>Les compteurs évoluent automatiquement à partir des données générées par le simulateur logiciel.</p></div></div>
   </>;
