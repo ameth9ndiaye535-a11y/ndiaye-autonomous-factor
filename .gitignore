@@ -226,3 +226,7 @@ __marimo__/
 node_modules/
 frontend/dist/
 *.tsbuildinfo
+
+# Local SQLite data
+backend/data/*.sqlite3
+backend/data/*.sqlite3-journal
